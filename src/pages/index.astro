@@ -31,8 +31,13 @@ import UpcomingStops from '../components/UpcomingStops.astro';
       <span class="play-mark" aria-hidden="true">▶</span>
     </a>
     <div class="review-copy">
-      <p class="review-eyebrow">DAILY RECORD / SCOTLAND NOW · 25 NOVEMBER 2026</p>
-      <h2 id="food-review-title">Chippy of the Week</h2>
+      <p class="review-eyebrow">SCOTLAND NOW · 25 NOVEMBER 2026</p>
+      <h2 id="food-review-title">
+        <a class="review-masthead" href="https://www.dailyrecord.co.uk/scotland-now/popular-food-critic-calls-scottish-37913591" target="_blank" rel="noopener noreferrer">
+          <img src="https://media.info/l/f/1/1581.1408923072.png" alt="Daily Record" loading="lazy" decoding="async">
+          <span>Chippy of the Week</span>
+        </a>
+      </h2>
       <p>The Daily Record featured our Little Black Van after Matt from Food Review Club tried our fish and chips in Thornhill. His verdict? “The single best fish I've ever had.”</p>
       <div class="button-row">
         <a class="button button-red" href="https://www.dailyrecord.co.uk/scotland-now/popular-food-critic-calls-scottish-37913591" target="_blank" rel="noopener noreferrer">Read the Daily Record article ↗</a>
@@ -75,6 +80,29 @@ import UpcomingStops from '../components/UpcomingStops.astro';
 
 /* Consistent centred section headings and information cards. */
 .hero-content{text-align:center}.hero-content h1{margin-inline:auto;font-size:clamp(2.4rem,4.5vw,4rem);text-wrap:balance}.hero-content .button-row{max-width:none;justify-content:center}.hero-award{margin-inline:auto}.intro .grid-2{align-items:center}.intro,.event-call{text-align:center}.intro .lead,.event-call .lead{margin-inline:auto}.simple-links,.event-call .button-row{justify-content:center}.real-copy .section-title{font-size:clamp(2rem,3.6vw,3.5rem);line-height:1.12}.notice-strip{text-align:center}
+.review-masthead {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  color: inherit;
+  text-decoration: none;
+}
+.review-masthead img {
+  display: block;
+  width: 160px;
+  max-width: 100%;
+  height: auto;
+  border-radius: 4px;
+}
+.review-masthead:hover span,
+.review-masthead:focus-visible span {
+  text-decoration: underline;
+  text-underline-offset: .16em;
+}
+@media (max-width: 800px) {
+  .review-masthead { align-items: center; }
+}
 </style>
 
 
