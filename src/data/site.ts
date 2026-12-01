@@ -193,6 +193,20 @@ export const schedule=[
         "From 5:00 PM until the last customer in the queue"
       ]
     ]
+  },
+  {
+    "date": "2026-12-01",
+    "name": "Tuesday 1 December 2026",
+    "stops": [
+      [
+        "Stirling — Grendon Court",
+        "4:00 PM – 5:00 PM"
+      ],
+      [
+        "Cambusbarron — Bowling Club",
+        "From 5:30 PM until the last customer in the queue"
+      ]
+    ]
   }
 ];
 
