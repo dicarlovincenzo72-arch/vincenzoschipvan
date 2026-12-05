@@ -207,6 +207,16 @@ export const schedule=[
         "From 5:30 PM until the last customer in the queue"
       ]
     ]
+  },
+  {
+    "date": "2026-12-06",
+    "name": "Sunday 6 December 2026",
+    "stops": [
+      [
+        "Drymen — Lomond Mountain Rescue Team, Old Gartmore Road, G63 0DY",
+        "From 5:00 PM until the last customer in the queue"
+      ]
+    ]
   }
 ];
 
