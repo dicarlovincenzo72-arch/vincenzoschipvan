@@ -1,4 +1,4 @@
-type ScheduledDay = { date: string; name: string; stops: string[][] };
+type ScheduledDay = { date: string; name: string; stops: string[][]; notice?: string };
 
 export function londonDate(now = new Date()): string {
   const parts = new Intl.DateTimeFormat('en-GB', {timeZone:'Europe/London', year:'numeric', month:'2-digit', day:'2-digit'}).formatToParts(now);
@@ -8,7 +8,7 @@ export function londonDate(now = new Date()): string {
 
 export function scheduleState(days: ScheduledDay[], now = new Date()) {
   const today = londonDate(now);
-  const index = days.findIndex(day => day.date >= today && day.stops.length > 0);
+  const index = days.findIndex(day => day.date >= today && (day.stops.length > 0 || Boolean(day.notice)));
   return { index, today, isToday: index >= 0 && days[index].date === today };
 }
 

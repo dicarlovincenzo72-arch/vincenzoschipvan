@@ -10,6 +10,7 @@ import {stopMapUrl} from '../utils/schedule';
       <div data-upcoming-day={i} hidden>
         <h3>{day.name}</h3>
         <div class="upcoming-grid">
+          {day.notice && <article><h4>Day off</h4><p>{day.notice}</p></article>}
           {day.stops.map(stop => (
             <article>
               <h4>{stop[0]}</h4>
@@ -31,7 +32,7 @@ import {stopMapUrl} from '../utils/schedule';
 <script>
 import {schedule} from '../data/site';
 import {scheduleState} from '../utils/schedule';
-const refresh=()=>{const {index,isToday}=scheduleState(schedule);document.querySelectorAll<HTMLElement>('[data-upcoming-day]').forEach((panel,i)=>panel.hidden=i!==index);const title=document.getElementById('upcomingTitle'),pending=document.getElementById('upcomingPending');if(title)title.textContent=index<0?'New dates coming soon':isToday?'Today’s planned stops':'Next planned stops';if(pending){pending.hidden=index>=0;pending.textContent=index<0?'The published programme has ended. Please check Facebook for our next confirmed dates.':'See the dated weekly schedule.'}};
+const refresh=()=>{const {index,isToday}=scheduleState(schedule);document.querySelectorAll<HTMLElement>('[data-upcoming-day]').forEach((panel,i)=>panel.hidden=i!==index);const title=document.getElementById('upcomingTitle'),pending=document.getElementById('upcomingPending');if(title)title.textContent=index<0?'New dates coming soon':schedule[index]?.notice?'Day off':isToday?'Today’s planned stops':'Next planned stops';if(pending){pending.hidden=index>=0;pending.textContent=index<0?'The published programme has ended. Please check Facebook for our next confirmed dates.':'See the dated weekly schedule.'}};
 refresh();setInterval(refresh,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
 </script>
 <style>

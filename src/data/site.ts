@@ -217,6 +217,12 @@ export const schedule=[
         "From 5:00 PM until the last customer in the queue. Our final Drymen visit of 2026. See you again on Sunday 17 January 2027!"
       ]
     ]
+  },
+  {
+    "date": "2026-12-07",
+    "name": "Monday 7 December 2026",
+    "notice": "The Little Black Van is taking a day off. No public stops today.",
+    "stops": []
   }
 ];
 
