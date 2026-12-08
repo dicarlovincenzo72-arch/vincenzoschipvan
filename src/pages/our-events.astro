@@ -15,10 +15,10 @@ const photosFor = (event:any) => {
   return event.photos;
 };
 ---
-<BaseLayout title="Our Events | Vincenzo's Fish & Chips Van" description="Memories from the Little Black Van: Highland Games, community celebrations, corporate lunches, care-home visits and private events across Scotland, with original photos and videos.">
+<BaseLayout title="Gala Day & Highland Games Catering | Vincenzo’s" description="Memories from the Little Black Van: Highland Games, community celebrations, corporate lunches, care-home visits and private events across Scotland, with original photos and videos.">
   <section class="archive-hero">
     <img class="hero-photo" src="/assets/images/community/bowhill-queue.jpg" alt="Customers enjoying the day around the Little Black Van at Bowhill Highland Games" width="2048" height="1536" fetchpriority="high" />
-    <div class="container hero-copy"><p class="eyebrow">Vincenzo, Giuliana & the Little Black Van</p><h1>Little van.<br />Wonderful memories.</h1><p>From a care-home lunch to a Highland Games crowd, every invitation becomes part of our story. These are the people, places and celebrations we’ve been proud to join.</p><a class="archive-button" href="#event-archive">Explore our events <span aria-hidden="true">↓</span></a></div>
+    <div class="container hero-copy"><p class="eyebrow">Vincenzo, Giuliana & the Little Black Van</p><h1>Fish &amp; chip catering at Scottish events</h1><p>From a care-home lunch to a Highland Games crowd, every invitation becomes part of our story. These are the people, places and celebrations we’ve been proud to join.</p><a class="archive-button" href="#event-archive">Explore our events <span aria-hidden="true">↓</span></a></div>
   </section>
 
   <section class="archive-intro container">
@@ -51,7 +51,7 @@ const photosFor = (event:any) => {
             {event.sources.map(source=><div class="source-card"><a href={source.url} target="_blank" rel="noopener noreferrer">{source.label} <span aria-hidden="true">↗</span></a><button class="load-facebook" type="button" data-url={source.url} data-title={event.title+' — '+source.label}>Show post here</button><div class="facebook-frame" hidden></div></div>)}
             </div>
           </details>
-        </article>)}</div>
+        <p><a href="/events#event-enquiry">Request fish and chip van hire for your event →</a></p></article>)}</div>
       </section>)}
       <noscript><p>All events are shown above. Open the original Facebook links to see their photos and videos.</p></noscript>
     </div>

@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import {menuSections} from '../data/site';
 ---
-<BaseLayout title="Menu | Vincenzo's Fish & Chips Van" description="Traditional fish and chips, suppers, kids meals and sides freshly cooked by Vincenzo's Fish & Chips Van.">
+<BaseLayout title="Fish & Chips Van Menu & Prices | Vincenzo’s" description="Traditional fish and chips, suppers, kids meals and sides freshly cooked by Vincenzo's Fish & Chips Van.">
 <section class="page-hero hero-compact"><div class="container"><div class="kicker">Freshly cooked to order</div><h1 class="page-title">Our Menu</h1><p class="lead">Traditional chip-shop favourites, generous portions and the unmistakable taste of food cooked in beef dripping.</p></div></section>
 <nav class="menu-jumps container" aria-label="Menu categories">{menuSections.map((section,i)=><a href={`#menu-category-${i}`}>{section.name}</a>)}<a href="#dietary">Dietary information</a></nav>
 <section class="section"><div class="container menu-grid">{menuSections.map((section,i)=><article class="menu-section card" id={`menu-category-${i}`}><div class="menu-head"><span>{String(i+1).padStart(2,'0')}</span><h2>{section.name}</h2></div><div class="price-head"><span>Item</span>{section.columns.map(column=><strong>{column}</strong>)}</div><ul>{section.items.map(item=><li style={`--prices:${section.columns.length}`}><span>{item[0]}</span>{item.slice(1).map(price=><strong>{price}</strong>)}</li>)}</ul></article>)}</div></section>
