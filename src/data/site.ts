@@ -223,6 +223,24 @@ export const schedule=[
     "name": "Monday 7 December 2026",
     "notice": "The Little Black Van is taking a day off. No public stops today.",
     "stops": []
+  },
+  {
+    "date": "2026-12-08",
+    "name": "Tuesday 8 December 2026",
+    "stops": [
+      [
+        "Stirling — Allan Park House, FK8 2LT",
+        "3:30 PM – 4:15 PM"
+      ],
+      [
+        "Cambusbarron — Bowling Club",
+        "4:30 PM – 6:00 PM"
+      ],
+      [
+        "Kippen — Kippen Village Hall, Fore Road, FK8 3DT",
+        "From 6:30 PM until the last customer in the queue"
+      ]
+    ]
   }
 ];
 
