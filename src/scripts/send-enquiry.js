@@ -8,11 +8,14 @@ for (const form of document.querySelectorAll('form[data-enquiry]')) {
     status.textContent = 'Sending your enquiry…';
     let sent = false;
     try {
+      const formData = new FormData(form);
+      const fields = Object.fromEntries(formData);
+      if (form.dataset.enquiry === 'event') fields.contactMethod = formData.getAll('contactMethod').join(', ');
       const response = await fetch('https://vincenzoschipvan.dicarlo-vincenzo72.workers.dev/api/enquiry', {
         method: 'POST',
         credentials: 'omit',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ kind: form.dataset.enquiry, fields: Object.fromEntries(new FormData(form)) }),
+        body: JSON.stringify({ kind: form.dataset.enquiry, fields }),
       });
       if (!response.ok || !(await response.json()).ok) throw new Error('Enquiry delivery failed');
       sent = true;

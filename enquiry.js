@@ -3,7 +3,7 @@ const sender = 'enquiries@forms.vincenzoschipvan.com';
 const schemas = {
   event: {
     required: ['name', 'eventType', 'date', 'venue', 'guests'],
-    fields: { name: 'Name', landline: 'Landline', phone: 'Mobile', email: 'Email', contactMethod: 'Preferred contact method', eventType: 'Event type', date: 'Event date', time: 'Preferred serving time', venue: 'Venue / location', postcode: 'Postcode', guests: 'Estimated guests', details: 'Additional information' },
+    fields: { name: 'Name', landline: 'Landline', phone: 'Mobile', email: 'Email', contactMethod: 'Preferred contact methods', eventType: 'Event type', date: 'Event date', time: 'Preferred serving time', venue: 'Venue / location', postcode: 'Postcode', guests: 'Estimated guests', details: 'Additional information' },
   },
   contact: {
     required: ['name', 'email', 'subject', 'message'],
@@ -68,14 +68,11 @@ export async function submitEnquiry(request, env, url) {
   if (schema.required.some(key => !fields[key])) return respond(400);
   if (fields.email && !/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(fields.email)) return respond(400);
   if (data.kind === 'event') {
-    const method = fields.contactMethod;
-    if (!method || method === 'Phone call') {
-      if (!fields.landline && !fields.phone) return respond(400);
-    } else if (method === 'SMS' || method === 'WhatsApp') {
-      if (!fields.phone) return respond(400);
-    } else if (method !== 'Email' || !fields.email) {
-      return respond(400);
-    }
+    const methods = fields.contactMethod ? fields.contactMethod.split(',').map(method => method.trim()) : [];
+    if (methods.some(method => !['Phone call', 'SMS', 'WhatsApp', 'Email'].includes(method))) return respond(400);
+    if ((!methods.length || methods.includes('Phone call')) && !fields.landline && !fields.phone) return respond(400);
+    if ((methods.includes('SMS') || methods.includes('WhatsApp')) && !fields.phone) return respond(400);
+    if (methods.includes('Email') && !fields.email) return respond(400);
     const match = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(fields.date);
     const date = match && new Date(`${match[3]}-${match[2]}-${match[1]}T00:00:00Z`);
     if (!date || !Number.isFinite(date.getTime()) || date.toISOString().slice(0, 10) !== `${match[3]}-${match[2]}-${match[1]}`) return respond(400);
