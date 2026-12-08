@@ -4,7 +4,7 @@ import Footer from '../components/Footer.astro';
 import '../styles/global.css';
 const {title="Vincenzo's Fish & Chips Van® | Central Scotland",description="Multi award-winning mobile fish and chips across Stirling District and Central Scotland.",noindex=false,image='/assets/images/press/van-launch.jpg'}=Astro.props;
 const siteUrl='https://vincenzoschipvan.com';
-const canonical=new URL(Astro.url.pathname,siteUrl);
+const canonical=new URL(`${Astro.url.pathname.replace(/\/+$/, '')}/`,siteUrl);
 const socialImage=new URL(image,siteUrl);
 const schema={'@context':'https://schema.org','@type':'FoodTruck',name:"Vincenzo's Fish & Chips Van",url:siteUrl,image:`${siteUrl}/assets/images/press/van-launch.jpg`,telephone:'+447985522449',email:'info@vincenzosfishandchips.com',priceRange:'££',servesCuisine:'Fish and chips',areaServed:['Stirling District','Central Scotland','Scotland'],sameAs:['https://www.facebook.com/VincenzosFishAndChipsVan/','https://www.instagram.com/vincenzos_fishandchips/','https://www.tiktok.com/@vincenzos_fishandchips']};
 ---
