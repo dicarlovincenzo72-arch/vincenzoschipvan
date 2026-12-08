@@ -36,7 +36,27 @@ import {eventTypes} from '../data/site';
   </div></section>
 
   <script is:inline>
-    (()=>{const form=document.getElementById('eventForm'),error=document.getElementById('formError');if(!form)return;const value=id=>document.getElementById(id)?.value.trim()||'';const buildMessage=()=>["EVENT ENQUIRY — VINCENZO'S FISH & CHIPS VAN",'',`Name: ${value('enquiryName')}`,`Phone: ${value('enquiryPhone')}`,`Email: ${value('enquiryEmail')||'Not provided'}`,`Event type: ${value('enquiryType')}`,`Event date: ${value('enquiryDate')}`,`Preferred serving time: ${value('enquiryTime')||'To be confirmed'}`,`Venue / location: ${value('enquiryVenue')}`,`Postcode: ${value('enquiryPostcode')||'Not provided'}`,`Estimated guests: ${value('enquiryGuests')}`,'','Additional information:',value('enquiryDetails')||'None provided'].join('\n');const dateInput=document.getElementById('enquiryDate');const validateDate=()=>{const match=dateInput.value.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);let valid=false;if(match){const day=Number(match[1]),month=Number(match[2]),year=Number(match[3]),date=new Date(0);date.setFullYear(year,month-1,day);valid=year>=1000&&date.getFullYear()===year&&date.getMonth()===month-1&&date.getDate()===day}dateInput.setCustomValidity(valid?'':'Enter a valid date in DD/MM/YYYY format, for example 30/09/2026.')};dateInput.addEventListener('input',()=>dateInput.setCustomValidity(''));const ready=()=>{validateDate();if(form.checkValidity()){error.hidden=true;return true}error.hidden=false;form.reportValidity();return false};document.getElementById('copyEnquiry')?.addEventListener('click',async()=>{
+    (()=>{const form=document.getElementById('eventForm'),error=document.getElementById('formError');if(!form)return;const value=id=>document.getElementById(id)?.value.trim()||'';const buildMessage=()=>["EVENT ENQUIRY — VINCENZO'S FISH & CHIPS VAN",'',`Name: ${value('enquiryName')}`,`Phone: ${value('enquiryPhone')}`,`Email: ${value('enquiryEmail')||'Not provided'}`,`Event type: ${value('enquiryType')}`,`Event date: ${value('enquiryDate')}`,`Preferred serving time: ${value('enquiryTime')||'To be confirmed'}`,`Venue / location: ${value('enquiryVenue')}`,`Postcode: ${value('enquiryPostcode')||'Not provided'}`,`Estimated guests: ${value('enquiryGuests')}`,'','Additional information:',value('enquiryDetails')||'None provided'].join('\n');const dateInput=document.getElementById('enquiryDate');const validateDate=()=>{const match=dateInput.value.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);let valid=false;if(match){const day=Number(match[1]),month=Number(match[2]),year=Number(match[3]),date=new Date(0);date.setFullYear(year,month-1,day);valid=year>=1000&&date.getFullYear()===year&&date.getMonth()===month-1&&date.getDate()===day}dateInput.setCustomValidity(valid?'':'Enter a valid date in DD/MM/YYYY format, for example 30/09/2026.')};dateInput.addEventListener('input', event => {
+      dateInput.setCustomValidity('');
+      const raw = dateInput.value;
+      const caret = dateInput.selectionStart ?? raw.length;
+      const digits = raw.replace(/[^0-9]/g, '').slice(0, 8);
+      const before = raw.slice(0, caret).replace(/[^0-9]/g, '').length;
+      const deleting = event.inputType?.startsWith('delete');
+      let formatted = digits.slice(0, 2);
+      if (digits.length > 2 || (digits.length === 2 && !deleting)) formatted += '/' + digits.slice(2, 4);
+      if (digits.length > 4 || (digits.length === 4 && !deleting)) formatted += '/' + digits.slice(4);
+      if (formatted === raw) return;
+      dateInput.value = formatted;
+      let position = 0;
+      let seen = 0;
+      while (position < formatted.length && seen < before) {
+        if (formatted[position] !== '/') seen++;
+        position++;
+      }
+      if (!deleting && formatted[position] === '/') position++;
+      dateInput.setSelectionRange(position, position);
+    });const ready=()=>{validateDate();if(form.checkValidity()){error.hidden=true;return true}error.hidden=false;form.reportValidity();return false};document.getElementById('copyEnquiry')?.addEventListener('click',async()=>{
       if(!ready())return;
       const status=document.getElementById('copyStatus');
       const field=document.getElementById('copyText');
