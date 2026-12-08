@@ -227,20 +227,8 @@ export const schedule=[
   {
     "date": "2026-12-08",
     "name": "Tuesday 8 December 2026",
-    "stops": [
-      [
-        "Stirling — Allan Park House, FK8 2LT",
-        "3:30 PM – 4:15 PM"
-      ],
-      [
-        "Cambusbarron — Bowling Club",
-        "4:30 PM – 6:00 PM"
-      ],
-      [
-        "Kippen — Kippen Village Hall, Fore Road, FK8 3DT",
-        "From 6:30 PM until the last customer in the queue"
-      ]
-    ]
+    "notice": "Cancelled: Allan Park, Cambusbarron and Kippen. Due to unforeseen circumstances, all three stops are cancelled. We’re sorry for the short notice and any inconvenience.",
+    "stops": []
   }
 ];
 
