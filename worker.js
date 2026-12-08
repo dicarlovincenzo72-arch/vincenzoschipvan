@@ -1,5 +1,3 @@
-import { submitEnquiry } from './enquiry.js';
-
 const enc=new TextEncoder();
 
 async function makeToken(secret){
@@ -24,7 +22,6 @@ function redirect(location,headers={}){
 export default {
   async fetch(request,env){
     const url=new URL(request.url);
-    if(url.pathname==='/api/enquiry')return submitEnquiry(request,env,url);
     if(url.hostname.toLowerCase()==='www.vincenzoschipvan.com'){
       url.hostname='vincenzoschipvan.com';
       return Response.redirect(url.toString(),308);

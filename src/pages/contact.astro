@@ -13,18 +13,18 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 <a class="card contact-card" href="https://wa.me/447985522449" target="_blank" rel="noopener"><span class="contact-label"><span class="contact-icon-wrap whatsapp"><svg class="contact-icon" aria-hidden="true" focusable="false" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></span>WhatsApp</span><strong>Message Vincenzo’s</strong><small>Open WhatsApp</small></a>
 </div></section>
 
-<section class="section section-cream"><div class="container form-layout"><div><div class="kicker">Send us a message</div><h2 class="section-title">How can we help?</h2><p class="lead">Send your message straight to our team.</p></div>
-<form id="contactForm" data-enquiry="contact" method="post" action="/api/enquiry" class="contact-form card" novalidate>
+<section class="section section-cream"><div class="container form-layout"><div><div class="kicker">Send us a message</div><h2 class="section-title">How can we help?</h2><p class="lead">Complete the form and choose whether to send your message by e-mail or WhatsApp.</p></div>
+<form id="contactForm" class="contact-form card" novalidate>
 <div class="field-grid">
-<label><span>Your name *</span><input id="contactName" name="name" type="text" autocomplete="name" required placeholder="Your full name"></label>
-<label><span>Phone number</span><input id="contactPhone" name="phone" type="tel" autocomplete="tel" placeholder="Your contact number"></label>
-<label class="wide"><span>Email address *</span><input id="contactEmail" name="email" type="email" autocomplete="email" required placeholder="you@example.com"></label>
-<label class="wide"><span>Subject *</span><select id="contactSubject" name="subject" required><option value="">Choose a subject</option><option>Public stop / location</option><option>Event or booking enquiry</option><option>Care home enquiry</option><option>Press or media enquiry</option><option>General enquiry</option></select></label>
-<label class="wide"><span>Your message *</span><textarea id="contactMessage" name="message" rows="7" required placeholder="Write your message here"></textarea></label>
+<label><span>Your name *</span><input id="contactName" type="text" autocomplete="name" required placeholder="Your full name"></label>
+<label><span>Phone number</span><input id="contactPhone" type="tel" autocomplete="tel" placeholder="Your contact number"></label>
+<label class="wide"><span>Email address *</span><input id="contactEmail" type="email" autocomplete="email" required placeholder="you@example.com"></label>
+<label class="wide"><span>Subject *</span><select id="contactSubject" required><option value="">Choose a subject</option><option>Public stop / location</option><option>Event or booking enquiry</option><option>Care home enquiry</option><option>Press or media enquiry</option><option>General enquiry</option></select></label>
+<label class="wide"><span>Your message *</span><textarea id="contactMessage" rows="7" required placeholder="Write your message here"></textarea></label>
 </div>
 <p id="contactError" class="form-error" role="alert" hidden>Please complete all fields marked with *.</p>
-<div hidden><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div><div class="send-options"><button class="send-button email-button" type="submit">Send enquiry</button><button id="copyEnquiry" class="send-button email-button" type="button">Copy enquiry</button><button id="contactWhatsAppSend" class="send-button whatsapp-button" type="button">Open WhatsApp draft</button><p id="copyStatus" role="status" hidden></p><textarea id="copyText" aria-label="Enquiry text to copy" rows="8" readonly hidden></textarea></div>
-<p role="status" data-enquiry-status></p><p class="form-privacy">We use your details to respond to your enquiry. WhatsApp and Copy enquiry are available if you prefer.</p>
+<div class="send-options"><button id="contactEmailSend" class="send-button email-button" type="button">Open e-mail draft</button><button id="contactWhatsAppSend" class="send-button whatsapp-button" type="button">Open WhatsApp draft</button></div>
+<p class="form-privacy">Nothing is stored on this website. Your e-mail or WhatsApp app will open with the completed message ready to send. Review it and press Send in that app to complete your enquiry.</p>
 </form></div></section>
 
 <section class="section"><div class="container grid-2"><div><div class="kicker">Our operational base</div><h2 class="section-title">11 Main Street, Cowie.</h2><p class="lead">This is where we prepare and support the little black van. It is not a walk-in fish & chip shop.</p><div class="notice"><strong>VAN ONLY</strong>For public service, please use the Find Us page and check Facebook before travelling.</div><div class="button-row"><a class="button button-red" href="/schedule">Find the van</a></div></div><div class="service-area card"><span>Serving</span><h3>Stirling District<br>Central Scotland<br>Events across Scotland</h3><p>Public village stops, private bookings, care homes, festivals and community events.</p></div></div></section>
@@ -32,25 +32,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 <section class="section section-dark"><div class="container social"><div><div class="kicker">Follow the journey</div><h2 class="section-title">Keep up with the little black van.</h2></div><div class="social-links"><a href="https://www.facebook.com/VincenzosFishAndChipsVan/" target="_blank" rel="noopener">Facebook <span>→</span></a><a href="https://www.instagram.com/vincenzos_fishandchips/" target="_blank" rel="noopener">Instagram <span>→</span></a><a href="https://www.tiktok.com/@vincenzos_fishandchips" target="_blank" rel="noopener">TikTok <span>→</span></a><a href="https://wa.me/447985522449" target="_blank" rel="noopener">WhatsApp <span>→</span></a></div></div></section>
 
 <script is:inline>
-(()=>{const form=document.getElementById('contactForm'),error=document.getElementById('contactError');if(!form)return;const value=id=>document.getElementById(id)?.value.trim()||'';const ready=()=>{if(form.checkValidity()){error.hidden=true;return true}error.hidden=false;form.reportValidity();return false};const msg=()=>["CONTACT ENQUIRY — VINCENZO'S FISH & CHIPS VAN",'',`Name: ${value('contactName')}`,`Phone: ${value('contactPhone')||'Not provided'}`,`Email: ${value('contactEmail')}`,`Subject: ${value('contactSubject')}`,'','Message:',value('contactMessage')].join('\n');document.getElementById('copyEnquiry')?.addEventListener('click',async()=>{
-      if(!ready())return;
-      const status=document.getElementById('copyStatus');
-      const field=document.getElementById('copyText');
-      field.value=msg();
-      status.hidden=false;
-      try{
-        await navigator.clipboard.writeText(field.value);
-        field.hidden=true;
-        status.textContent='Copied. Paste your enquiry into an e-mail to info@vincenzosfishandchips.com or send it to 07985 522 449.';
-      }catch{
-        field.hidden=false;
-        field.focus();
-        field.select();
-        status.textContent='Copy the text below and send it to info@vincenzosfishandchips.com or 07985 522 449.';
-      }
-    });document.getElementById('contactWhatsAppSend')?.addEventListener('click',()=>{if(!ready())return;window.open(`https://wa.me/447985522449?text=${encodeURIComponent(msg())}`,'_blank','noopener')})})();
+(()=>{const form=document.getElementById('contactForm'),error=document.getElementById('contactError');if(!form)return;const value=id=>document.getElementById(id)?.value.trim()||'';const ready=()=>{if(form.checkValidity()){error.hidden=true;return true}error.hidden=false;form.reportValidity();return false};const msg=()=>["CONTACT ENQUIRY — VINCENZO'S FISH & CHIPS VAN",'',`Name: ${value('contactName')}`,`Phone: ${value('contactPhone')||'Not provided'}`,`Email: ${value('contactEmail')}`,`Subject: ${value('contactSubject')}`,'','Message:',value('contactMessage')].join('\n');document.getElementById('contactEmailSend')?.addEventListener('click',()=>{if(!ready())return;location.href=`mailto:info@vincenzosfishandchips.com?subject=${encodeURIComponent(value('contactSubject'))}&body=${encodeURIComponent(msg())}`});document.getElementById('contactWhatsAppSend')?.addEventListener('click',()=>{if(!ready())return;window.open(`https://wa.me/447985522449?text=${encodeURIComponent(msg())}`,'_blank','noopener')})})();
 </script>
-<script>import '../scripts/send-enquiry.js';</script>
 </BaseLayout>
 <style>
 .contact-label{display:flex;flex-direction:column;align-items:center;gap:12px}.contact-icon-wrap{display:grid;place-items:center;width:52px;height:52px;border-radius:14px;background:#fff0f0;color:var(--red)}.contact-icon{width:29px;height:29px}.contact-card .contact-icon-wrap.facebook{background:#1877f210;color:#1877f2}.contact-card .contact-icon-wrap.instagram{background:linear-gradient(135deg,#fff0da,#ffe5ef,#f0e9ff);color:#c13584}.contact-card .contact-icon-wrap.tiktok{background:#111;color:#fff}.contact-card .contact-icon-wrap.whatsapp{background:#e9f9ef;color:#168a45}.contact-icon-wrap :global(svg){fill:currentColor}.contact-icon-wrap.call-or-text :global(svg),.contact-icon-wrap.email :global(svg){fill:none}.contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.contact-card{min-height:210px;padding:26px;display:flex;flex-direction:column;justify-content:space-between;transition:.2s}.contact-card:hover{transform:translateY(-4px)}.contact-card span{color:var(--red);font-size:.72rem;font-weight:900;text-transform:uppercase;letter-spacing:.12em}.contact-card strong{font-size:1.22rem;overflow-wrap:anywhere}.contact-card small{color:var(--soft)}
