@@ -23,7 +23,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 <label class="wide"><span>Your message *</span><textarea id="contactMessage" rows="7" required placeholder="Write your message here"></textarea></label>
 </div>
 <p id="contactError" class="form-error" role="alert" hidden>Please complete all fields marked with *.</p>
-<div class="send-options"><button id="contactEmailSend" class="send-button email-button" type="button">Open e-mail draft</button><button id="contactWhatsAppSend" class="send-button whatsapp-button" type="button">Open WhatsApp draft</button></div>
+<div class="send-options"><button id="contactEmailSend" class="send-button email-button" type="button">Open e-mail draft</button><button id="copyEnquiry" class="send-button email-button" type="button">Copy enquiry</button><button id="contactWhatsAppSend" class="send-button whatsapp-button" type="button">Open WhatsApp draft</button><p id="copyStatus" role="status" hidden></p><textarea id="copyText" aria-label="Enquiry text to copy" rows="8" readonly hidden></textarea></div>
 <p class="form-privacy">Nothing is stored on this website. Your e-mail or WhatsApp app will open with the completed message ready to send. Review it and press Send in that app to complete your enquiry.</p>
 </form></div></section>
 
@@ -32,7 +32,23 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 <section class="section section-dark"><div class="container social"><div><div class="kicker">Follow the journey</div><h2 class="section-title">Keep up with the little black van.</h2></div><div class="social-links"><a href="https://www.facebook.com/VincenzosFishAndChipsVan/" target="_blank" rel="noopener">Facebook <span>→</span></a><a href="https://www.instagram.com/vincenzos_fishandchips/" target="_blank" rel="noopener">Instagram <span>→</span></a><a href="https://www.tiktok.com/@vincenzos_fishandchips" target="_blank" rel="noopener">TikTok <span>→</span></a><a href="https://wa.me/447985522449" target="_blank" rel="noopener">WhatsApp <span>→</span></a></div></div></section>
 
 <script is:inline>
-(()=>{const form=document.getElementById('contactForm'),error=document.getElementById('contactError');if(!form)return;const value=id=>document.getElementById(id)?.value.trim()||'';const ready=()=>{if(form.checkValidity()){error.hidden=true;return true}error.hidden=false;form.reportValidity();return false};const msg=()=>["CONTACT ENQUIRY — VINCENZO'S FISH & CHIPS VAN",'',`Name: ${value('contactName')}`,`Phone: ${value('contactPhone')||'Not provided'}`,`Email: ${value('contactEmail')}`,`Subject: ${value('contactSubject')}`,'','Message:',value('contactMessage')].join('\n');document.getElementById('contactEmailSend')?.addEventListener('click',()=>{if(!ready())return;location.href=`mailto:info@vincenzosfishandchips.com?subject=${encodeURIComponent(value('contactSubject'))}&body=${encodeURIComponent(msg())}`});document.getElementById('contactWhatsAppSend')?.addEventListener('click',()=>{if(!ready())return;window.open(`https://wa.me/447985522449?text=${encodeURIComponent(msg())}`,'_blank','noopener')})})();
+(()=>{const form=document.getElementById('contactForm'),error=document.getElementById('contactError');if(!form)return;const value=id=>document.getElementById(id)?.value.trim()||'';const ready=()=>{if(form.checkValidity()){error.hidden=true;return true}error.hidden=false;form.reportValidity();return false};const msg=()=>["CONTACT ENQUIRY — VINCENZO'S FISH & CHIPS VAN",'',`Name: ${value('contactName')}`,`Phone: ${value('contactPhone')||'Not provided'}`,`Email: ${value('contactEmail')}`,`Subject: ${value('contactSubject')}`,'','Message:',value('contactMessage')].join('\n');document.getElementById('copyEnquiry')?.addEventListener('click',async()=>{
+      if(!ready())return;
+      const status=document.getElementById('copyStatus');
+      const field=document.getElementById('copyText');
+      field.value=msg();
+      status.hidden=false;
+      try{
+        await navigator.clipboard.writeText(field.value);
+        field.hidden=true;
+        status.textContent='Copied. Paste your enquiry into an e-mail to info@vincenzosfishandchips.com or send it to 07985 522 449.';
+      }catch{
+        field.hidden=false;
+        field.focus();
+        field.select();
+        status.textContent='Copy the text below and send it to info@vincenzosfishandchips.com or 07985 522 449.';
+      }
+    });document.getElementById('contactEmailSend')?.addEventListener('click',()=>{if(!ready())return;location.href=`mailto:info@vincenzosfishandchips.com?subject=${encodeURIComponent(value('contactSubject'))}&body=${encodeURIComponent(msg())}`});document.getElementById('contactWhatsAppSend')?.addEventListener('click',()=>{if(!ready())return;window.open(`https://wa.me/447985522449?text=${encodeURIComponent(msg())}`,'_blank','noopener')})})();
 </script>
 </BaseLayout>
 <style>
