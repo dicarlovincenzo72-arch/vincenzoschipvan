@@ -229,6 +229,20 @@ export const schedule=[
     "name": "Tuesday 8 December 2026",
     "notice": "Cancelled: Allan Park, Cambusbarron and Kippen. Due to unforeseen circumstances, all three stops are cancelled. We’re sorry for the short notice and any inconvenience.",
     "stops": []
+  },
+  {
+    "date": "2026-12-09",
+    "name": "Wednesday 9 December 2026",
+    "stops": [
+      [
+        "Thornhill — Community Hall car park, Back Loan, FK8 3QB",
+        "4:00 PM – 5:30 PM"
+      ],
+      [
+        "Buchlyvie — Station Road",
+        "From 6:30 PM until the last customer in the queue"
+      ]
+    ]
   }
 ];
 
