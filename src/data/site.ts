@@ -243,6 +243,20 @@ export const schedule=[
         "From 6:30 PM until the last customer in the queue"
       ]
     ]
+  },
+  {
+    "date": "2026-12-10",
+    "name": "Thursday 10 December 2026",
+    "stops": [
+      [
+        "Dunblane — Braeport Centre",
+        "4:00 PM – 6:00 PM"
+      ],
+      [
+        "Riverside — Abbey Road",
+        "From 6:30 PM until the last customer in the queue"
+      ]
+    ]
   }
 ];
 
