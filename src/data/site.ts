@@ -257,6 +257,16 @@ export const schedule=[
         "From 6:30 PM until the last customer in the queue"
       ]
     ]
+  },
+  {
+    "date": "2026-12-11",
+    "name": "Friday 11 December 2026",
+    "stops": [
+      [
+        "Winterfest — 1740 Squadron Air Cadets, Beardmore Street, Clydebank, G81 4HA",
+        "5:00 PM – 8:00 PM · Private booking. Fish & chips service for event guests only."
+      ]
+    ]
   }
 ];
 
