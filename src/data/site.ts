@@ -1,38 +1,56 @@
 export const schedule=[
   {
-    "date": "2026-11-10",
-    "name": "Tuesday 10 November 2026",
+    "date": "2026-12-14",
+    "name": "Monday 14 December 2026",
     "stops": [
       [
-        "Stirling — Allan Park House",
-        "4:00 PM – 5:00 PM"
+        "Kippen — Kippen Village Hall, Fore Road",
+        "4:00 PM – 5:30 PM"
       ],
       [
-        "Cambusbarron — Bowling Club",
-        "From 5:30 PM until the last customer in the queue"
+        "Balfron — Donaldson Park, Swing Park car park",
+        "From 6:30 PM until the last customer in the queue"
       ]
     ]
   },
   {
-    "date": "2026-11-11",
-    "name": "Wednesday 11 November 2026",
+    "date": "2026-12-15",
+    "name": "Tuesday 15 December 2026",
     "stops": [
-      [
-        "Thornhill — Back Loan",
-        "4:00 PM – 5:30 PM"
-      ],
       [
         "Killearn — Kids Hub",
-        "Arriving around 6:15 PM – 6:30 PM; serving until the last customer in the queue"
+        "4:00 PM – 5:30 PM"
+      ],
+      [
+        "Strathblane — Strathblane Primary School, Southview Road",
+        "From 6:30 PM until the last customer in the queue"
       ]
     ]
   },
   {
-    "date": "2026-11-12",
-    "name": "Thursday 12 November 2026",
+    "date": "2026-12-16",
+    "name": "Wednesday 16 December 2026",
     "stops": [
       [
-        "Dunblane — Braeport Centre",
+        "Thornhill — Back Loan",
+        "4:00 PM – 5:30 PM"
+      ],
+      [
+        "Deanston — Teith Road",
+        "6:00 PM – 6:45 PM"
+      ],
+      [
+        "Doune — Doune Ponds Car Park, Station Wynd, FK16 6EH",
+        "From 7:00 PM until the last customer in the queue"
+      ]
+    ]
+  },
+  {
+    "date": "2026-12-17",
+    "name": "Thursday 17 December 2026",
+    "stops": [
+      [
+        "Dunblane — Braeport Centre car park",
         "4:00 PM – 6:00 PM"
       ],
       [
@@ -42,11 +60,11 @@ export const schedule=[
     ]
   },
   {
-    "date": "2026-11-13",
-    "name": "Friday 13 November 2026",
+    "date": "2026-12-18",
+    "name": "Friday 18 December 2026",
     "stops": [
       [
-        "Cornton — Johnstone Avenue",
+        "Cornton — Johnston Avenue",
         "4:00 PM – 5:30 PM"
       ],
       [
@@ -56,215 +74,56 @@ export const schedule=[
     ]
   },
   {
-    "date": "2026-11-14",
-    "name": "Saturday 14 November 2026",
-    "stops": [
-      [
-        "Cowie — Vincenzo’s Base, 11 Main Street",
-        "From 4:00 PM until the last customer in the queue. Cowie, a day just for you!"
-      ]
-    ]
-  },
-  {
-    "date": "2026-11-15",
-    "name": "Sunday 15 November 2026",
-    "stops": [
-      [
-        "PRIVATE EVENT — Craiginn Community Centre, Blackridge, West Lothian",
-        "1:00 PM – 3:00 PM · Private event"
-      ],
-      [
-        "Drymen — Lomond Mountain Rescue",
-        "From 5:00 PM until the last customer in the queue"
-      ]
-    ]
-  },
-  {
-    "date": "2026-11-16",
-    "name": "Monday 16 November 2026",
-    "stops": [
-      [
-        "Kippen — Kippen Village Hall",
-        "4:00 PM – 5:30 PM"
-      ],
-      [
-        "Balfron — Donaldson Park",
-        "From 6:30 PM until the last customer in the queue"
-      ]
-    ]
-  },
-  {
-    "date": "2026-11-18",
-    "name": "Wednesday 18 November 2026",
-    "stops": [
-      [
-        "Thornhill — Back Loan",
-        "4:00 PM – 5:30 PM"
-      ],
-      [
-        "Strathblane — Strathblane Primary School",
-        "From 6:30 PM until the last customer in the queue"
-      ]
-    ]
-  },
-  {
-    "date": "2026-11-20",
-    "name": "Friday 20 November 2026",
-    "stops": [
-      [
-        "Outside our base, 11 Main Street, Cowie, FK7 7BL",
-        "Serving from 4:00 PM. If you’re in the queue, we’ll cook and serve you. CRAG Christmas Lights Switch-On at the Square at 6:00 PM. The van will stay at this address throughout service."
-      ]
-    ]
-  },
-  {
-    "date": "2026-11-21",
-    "name": "Saturday 21 November 2026",
-    "stops": [
-      [
-        "Cornton — Johnstone Avenue",
-        "4:00 PM – 5:30 PM"
-      ],
-      [
-        "Buchlyvie — Station Road",
-        "Around 6:30 PM until the last customer in the queue. If we leave Cornton late, please wait for us. We’re fully stocked and we’re still coming!"
-      ]
-    ]
-  },
-  {
-    "date": "2026-11-22",
-    "name": "Sunday 22 November 2026",
-    "stops": [
-      [
-        "PRIVATE PARTY — Kilmaronock Millennium Hall",
-        "12:30 PM – 3:00 PM · Private booking — not open to the public"
-      ],
-      [
-        "PLEAN — East Plean Primary School, Main Street",
-        "Christmas Light Switch-On · 4:00 PM – 7:00 PM · Everyone is welcome, wherever you’re travelling from!"
-      ]
-    ]
-  },
-  {
-    "date": "2026-11-23",
-    "name": "Monday 23 November 2026",
-    "stops": [
-      [
-        "Kippen — Kippen Village Hall",
-        "4:00 PM – 5:30 PM"
-      ],
-      [
-        "Fintry — The Fintry Inn pub car park, 23 Main Street, G63 0XA",
-        "Estimated arrival 6:15 PM – 6:30 PM; serving until the last customer in the queue"
-      ]
-    ]
-  },
-  {
-    "date": "2026-11-25",
-    "name": "Wednesday 25 November 2026",
-    "stops": [
-      [
-        "Thornhill — Back Loan",
-        "4:00 PM – 5:30 PM"
-      ],
-      [
-        "Killearn — Kids Hub, 31B Main Street, G63 9RJ",
-        "From 6:30 PM until the last customer in the queue"
-      ]
-    ]
-  },
-  {
-    "date": "2026-11-26",
-    "name": "Thursday 26 November 2026",
-    "stops": [
-      [
-        "Dunblane Christmas Extravaganza — The Cross, near Cathedral Halls",
-        "Serving from 4:00 PM"
-      ]
-    ]
-  },
-  {
-    "date": "2026-11-28",
-    "name": "Saturday 28 November 2026",
-    "poster": "/assets/images/stops/cowie-28-november-2026.webp",
-    "stops": [
-      [
-        "Outside our base, 11 Main Street, Cowie, FK7 7BL",
-        "From 5:00 PM until the last customer in the queue"
-      ]
-    ]
-  },
-  {
-    "date": "2026-12-01",
-    "name": "Tuesday 1 December 2026",
-    "stops": [
-      [
-        "Stirling — Grendon Court",
-        "4:00 PM – 5:00 PM"
-      ],
-      [
-        "Cambusbarron — Bowling Club",
-        "From 5:30 PM until the last customer in the queue"
-      ]
-    ]
-  },
-  {
-    "date": "2026-12-06",
-    "name": "Sunday 6 December 2026",
-    "stops": [
-      [
-        "Drymen — Lomond Mountain Rescue Team, Old Gartmore Road, G63 0DY",
-        "From 5:00 PM until the last customer in the queue. Our final Drymen visit of 2026. See you again on Sunday 17 January 2027!"
-      ]
-    ]
-  },
-  {
-    "date": "2026-12-07",
-    "name": "Monday 7 December 2026",
-    "notice": "The Little Black Van is taking a day off. No public stops today.",
+    "date": "2026-12-19",
+    "name": "Saturday 19 December 2026",
+    "notice": "No public stops. We’re flying to England to pick up the surprise!",
     "stops": []
   },
   {
-    "date": "2026-12-08",
-    "name": "Tuesday 8 December 2026",
-    "notice": "Cancelled: Allan Park, Cambusbarron and Kippen. Due to unforeseen circumstances, all three stops are cancelled. We’re sorry for the short notice and any inconvenience.",
+    "date": "2026-12-20",
+    "name": "Sunday 20 December 2026",
+    "notice": "No public stops. We’re flying to England to pick up the surprise!",
     "stops": []
   },
   {
-    "date": "2026-12-09",
-    "name": "Wednesday 9 December 2026",
+    "date": "2026-12-21",
+    "name": "Monday 21 December 2026",
     "stops": [
       [
-        "Thornhill — Community Hall car park, Back Loan, FK8 3QB",
+        "Kippen — Kippen Village Hall, Fore Road",
         "4:00 PM – 5:30 PM"
       ],
       [
-        "Buchlyvie — Station Road",
+        "Fintry — The Fintry Inn car park",
         "From 6:30 PM until the last customer in the queue"
       ]
     ]
   },
   {
-    "date": "2026-12-10",
-    "name": "Thursday 10 December 2026",
+    "date": "2026-12-22",
+    "name": "Tuesday 22 December 2026",
     "stops": [
       [
-        "Dunblane — Braeport Centre",
+        "Cambusbarron — Cambusbarron Bowling Club",
         "4:00 PM – 6:00 PM"
       ],
       [
-        "Riverside — Abbey Road",
+        "Gargunnock — Station Road",
         "From 6:30 PM until the last customer in the queue"
       ]
     ]
   },
   {
-    "date": "2026-12-11",
-    "name": "Friday 11 December 2026",
+    "date": "2026-12-23",
+    "name": "Wednesday 23 December 2026",
     "stops": [
       [
-        "Winterfest — 1740 Squadron Air Cadets, Beardmore Street, Clydebank, G81 4HA",
-        "5:00 PM – 8:00 PM · Private booking. Fish & chips service for event guests only."
+        "Thornhill — Back Loan",
+        "4:00 PM – 5:30 PM"
+      ],
+      [
+        "Cowie — outside our base, 11 Main Street, FK7 7BL",
+        "From 6:30 PM until the last customer in the queue. Final outing of 2026. Back on the road after 15 January 2027."
       ]
     ]
   }
