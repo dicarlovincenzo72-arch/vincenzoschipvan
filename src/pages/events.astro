@@ -40,8 +40,8 @@ import {eventTypes} from '../data/site';
         <label class="wide"><span>Anything else we should know?</span><textarea id="enquiryDetails" name="details" rows="5" placeholder="Parking, access, serving plans or any other useful details"></textarea></label>
       </div>
       <p id="formError" class="form-error" role="alert" hidden>Please complete all fields marked with *.</p>
-      <div hidden><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div><div class="send-options"><button class="send-button email-button" type="submit">Send enquiry</button><button id="copyEnquiry" class="send-button email-button" type="button">Copy enquiry</button><button id="sendWhatsApp" class="send-button whatsapp-button" type="button"><span aria-hidden="true">◉</span> Send via WhatsApp</button><p id="copyStatus" role="status" hidden></p><textarea id="copyText" aria-label="Enquiry text to copy" rows="8" readonly hidden></textarea></div>
-      <p role="status" data-enquiry-status></p><p class="form-privacy">We use your details to respond to your enquiry. For WhatsApp, review your message and tap Send in the app.</p>
+      <div hidden><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div><div style="margin:20px 0;font-size:1rem;line-height:1.55;color:#262626"><p>Wallace and Castle Ltd uses these details to respond to your enquiry. Please leave out medical and payment details. <a style="text-decoration:underline" href="/privacy" target="_blank" rel="noopener">Privacy notice (opens in a new tab)</a>.</p><p>This is a request for a quote, not a confirmed booking. <a style="text-decoration:underline" href="/event-terms" target="_blank" rel="noopener">Event terms</a> · <a style="text-decoration:underline" href="/allergens" target="_blank" rel="noopener">Allergens</a></p><p>Prefer WhatsApp? Select <strong>Copy enquiry</strong>, then open WhatsApp and paste your message to review it before sending.</p></div><div class="send-options"><button class="send-button email-button" type="submit">Send enquiry</button><button id="copyEnquiry" class="send-button email-button" type="button">Copy enquiry</button><button id="sendWhatsApp" class="send-button whatsapp-button" type="button"><span aria-hidden="true">◉</span> Open WhatsApp</button><p id="copyStatus" role="status" hidden></p><textarea id="copyText" aria-label="Enquiry text to copy" rows="8" readonly hidden></textarea></div>
+      <p role="status" data-enquiry-status></p>
     </form>
   </div></section>
 
@@ -103,7 +103,7 @@ import {eventTypes} from '../data/site';
         field.select();
         status.textContent='Copy the text below and send it to info@vincenzosfishandchips.com or 07985 522 449.';
       }
-    });document.getElementById('sendWhatsApp')?.addEventListener('click',()=>{if(!ready())return;window.open(`https://wa.me/447985522449?text=${encodeURIComponent(buildMessage())}`,'_blank','noopener')})})();
+    });document.getElementById('sendWhatsApp')?.addEventListener('click',()=>{window.open('https://wa.me/447985522449','_blank','noopener,noreferrer')})})();
   </script>
 <script>import '../scripts/send-enquiry.js';</script>
 </BaseLayout>

@@ -1,0 +1,12 @@
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: SAMEORIGIN
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Content-Security-Policy: object-src 'none'; base-uri 'self'; frame-ancestors 'self'; form-action 'self'
+/event-compliance-documents/*
+  Cache-Control: private, no-store
+  X-Robots-Tag: noindex, nofollow
+/compliance-docs/*
+  Cache-Control: private, no-store
+  X-Robots-Tag: noindex, nofollow

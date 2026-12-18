@@ -15,7 +15,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         <h2 id="portal-login-title">Document access</h2>
         <p>Enter the access code supplied by Vincenzo’s.</p>
         <p id="portalError" class="portal-error" role="alert" hidden>The access code was not recognised. Please try again or contact Vincenzo for help.</p>
-        <form method="post" action="/event-compliance-portal/login">
+        <p>Signing in uses an essential access cookie for up to eight hours. <a href="/cookies" style="text-decoration:underline">Cookie information</a></p><form method="post" action="/event-compliance-portal/login">
           <label for="access-code">Access code</label>
           <input id="access-code" name="code" type="password" autocomplete="current-password" required placeholder="Enter access code" aria-describedby="portalError">
           <button class="button button-red" type="submit">Access documents</button>

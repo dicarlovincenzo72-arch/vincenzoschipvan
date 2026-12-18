@@ -2,10 +2,15 @@ import { submitEnquiry } from './enquiry.js';
 
 const enc=new TextEncoder();
 
-async function makeToken(secret){
+async function makeToken(secret,expires){
   const key=await crypto.subtle.importKey('raw',enc.encode(secret),{name:'HMAC',hash:'SHA-256'},false,['sign']);
-  const sig=await crypto.subtle.sign('HMAC',key,enc.encode('vincenzos-event-compliance-authorised'));
+  const sig=await crypto.subtle.sign('HMAC',key,enc.encode('vincenzos-event-compliance-authorised:'+expires));
   return [...new Uint8Array(sig)].map(b=>b.toString(16).padStart(2,'0')).join('');
+}
+
+async function matches(a,b){
+  const digest=value=>crypto.subtle.digest('SHA-256',enc.encode(value));
+  return crypto.subtle.timingSafeEqual(await digest(a),await digest(b));
 }
 
 function cookieValue(request,name){
@@ -35,12 +40,18 @@ export default {
     const loginPath=path==='/event-compliance-portal/login';
 
     if(loginPath && request.method==='POST'){
-      const form=await request.formData();
+      if(!env.ENQUIRY_LIMIT)return new Response('Please try later.',{status:503});
+      const check=await env.ENQUIRY_LIMIT.limit({key:'portal:'+ (request.headers.get('CF-Connecting-IP')||'unknown')});
+      if(!check.success)return new Response('Please try again in a minute.',{status:429,headers:{'Retry-After':'60','Cache-Control':'no-store'}});
+      if(request.headers.get('Origin') && request.headers.get('Origin')!==url.origin)return new Response('Invalid origin',{status:403});
+      let form;
+      try{form=await request.formData()}catch{return new Response('Invalid form',{status:400})}
       const submitted=String(form.get('code')||'');
       const secret=env.EVENT_PORTAL_CODE;
       if(!secret)return new Response('Event Compliance Portal is not configured yet.',{status:503});
-      if(submitted!==secret)return redirect('/event-compliance-portal?error=1');
-      const token=await makeToken(secret);
+      if(!await matches(submitted,secret))return redirect('/event-compliance-portal?error=1');
+      const expires=Date.now()+28800000;
+      const token=expires+'.'+await makeToken(secret,expires);
       return redirect('/event-compliance-documents',{
         'Set-Cookie':`vincenzos_portal=${token}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=28800`,
         'Cache-Control':'no-store'
@@ -50,9 +61,10 @@ export default {
     if(protectedPath){
       const secret=env.EVENT_PORTAL_CODE;
       if(!secret)return redirect('/event-compliance-portal');
-      const expected=await makeToken(secret);
       const actual=cookieValue(request,'vincenzos_portal');
-      if(actual!==expected)return redirect('/event-compliance-portal');
+      const expires=Number(actual.split('.')[0]);
+      if(!Number.isSafeInteger(expires)||expires<=Date.now()||expires>Date.now()+28800000||
+         !await matches(actual,expires+'.'+await makeToken(secret,expires)))return redirect('/event-compliance-portal');
     }
 
     const response=await env.ASSETS.fetch(request);
