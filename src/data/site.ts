@@ -82,7 +82,7 @@ export const schedule=[
   {
     "date": "2026-12-20",
     "name": "Sunday 20 December 2026",
-    "notice": "No public stops. We’re flying to England to pick up the surprise!",
+    "notice": "No public stops today. Our new Little Black Van is back in Scotland!",
     "stops": []
   },
   {
