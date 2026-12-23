@@ -115,8 +115,12 @@ export const schedule=[
   },
   {
     "date": "2026-12-23",
-    "name": "Wednesday 23 December 2026",
+    "name": "Wednesday 23 December 2026 — The Grand Finale",
     "stops": [
+      [
+        "PRIVATE EVENT — Hillview Court Care Home, Whiteyetts, Sauchie, Alloa, FK10 3AQ",
+        "12:00 PM – 1:30 PM · Private event, not open to the public"
+      ],
       [
         "Thornhill — Back Loan",
         "4:00 PM – 5:30 PM"
