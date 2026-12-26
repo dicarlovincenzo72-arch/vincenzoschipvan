@@ -1,0 +1,46 @@
+---
+const { compact = false } = Astro.props;
+---
+<section id="holiday-notice" class:list={['holiday-notice', { compact }]} aria-labelledby="holiday-title" hidden>
+  <div class="container holiday-inner">
+    <div class="holiday-copy">
+      <h2 id="holiday-title">We’re on holiday!</h2>
+      <p class="holiday-date">Until 15 January 2027</p>
+      <p class="holiday-message">We’ll be back on the road soon with our brand-new Little Black Van.</p>
+      <p class="holiday-wishes">Happy New Year to all our customers! 🖤</p>
+    </div>
+    {!compact && <img class="holiday-poster" src="/assets/images/holiday-2027.webp" width="1000" height="1250" loading="lazy" alt="Vincenzo’s Fish & Chips: We’re on holiday until 15 January 2027. Happy New Year from Vincenzo, Giuliana and the Little Black Van." />}
+  </div>
+</section>
+<script is:inline>
+  (() => {
+    const notice = document.getElementById('holiday-notice');
+    if (!notice) return;
+    // Midnight on 16 January in Scotland (GMT).
+    const expires = Date.parse('2027-01-16T00:00:00Z');
+    const refresh = () => { notice.hidden = Date.now() >= expires; };
+    refresh();
+    const timer = setInterval(() => {
+      refresh();
+      if (notice.hidden) clearInterval(timer);
+    }, 30000);
+    document.addEventListener('visibilitychange', refresh);
+  })();
+</script>
+<style>
+  .holiday-notice{background:radial-gradient(ellipse at 75% 42%,#301b15 0%,#171313 60%,#111 100%);color:#fff;border-bottom:5px solid var(--red);padding:150px 0 34px}
+  .holiday-notice[hidden]{display:none}
+  .holiday-inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,320px);align-items:center;gap:clamp(24px,5vw,70px);max-width:1000px}
+  .holiday-copy{text-align:center}
+  .holiday-copy h2{font-family:Georgia,serif;font-size:clamp(2.8rem,5.3vw,4.7rem);line-height:1.02;margin:0;text-wrap:balance}
+  .holiday-date{display:inline-block;margin:20px 0 8px;padding:8px 18px;background:#ffd341;color:#171313;border-radius:6px;font-size:clamp(1.15rem,2.5vw,1.7rem);font-weight:900;text-transform:uppercase;line-height:1.25}
+  .holiday-message{max-width:560px;margin:16px auto 0;color:#eee;font-size:clamp(1rem,2vw,1.2rem);line-height:1.55}
+  .holiday-wishes{margin:18px 0 0;font-weight:900;color:#ffd341;font-size:1.1rem}
+  .holiday-poster{width:100%;height:auto;border-radius:12px;box-shadow:0 14px 45px #0007;border:1px solid #ffffff30}
+  .holiday-notice.compact{padding:30px 0}
+  .compact .holiday-inner{grid-template-columns:1fr}
+  .compact h2{font-size:clamp(1.9rem,4vw,2.8rem)}
+  .compact .holiday-date{margin:12px 0 0}
+  .compact .holiday-message,.compact .holiday-wishes{margin-top:10px}
+  @media(max-width:700px){.holiday-notice{padding:122px 0 30px}.holiday-inner{grid-template-columns:1fr;gap:22px}.holiday-poster{width:min(100%,340px);margin-inline:auto}.holiday-copy h2{font-size:clamp(2.2rem,8vw,3.5rem)}.holiday-date{margin-top:14px}}
+</style>
