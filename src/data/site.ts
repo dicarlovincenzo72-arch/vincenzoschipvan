@@ -137,8 +137,8 @@ export const menuSections=[
   {"name":"Chip Shop","columns":["Single","Supper"],"items":[["Regular Fish (1)","£6.50","£10.00"],["Regular Special Fish (1)","£7.50","£11.00"],["Jumbo Sausage","£4.50","£8.00"],["Smoked Sausage","£4.50","£8.00"],["Hamburger (2)","£4.50","£8.00"],["Steak Pie","£4.50","£8.00"],["Jumbo King Rib","£4.50","£8.00"],["Haggis Pudding","£4.50","£8.00"],["White Pudding","£4.50","£8.00"],["Black Pudding","£4.50","£8.00"],["Scampi (8)","£5.00","£8.50"],["1/2 Pizza","£4.50","£8.00"],["1/2 Pizza Crunch","£5.00","£8.50"]]},
   {"name":"Extra Dishes","columns":["Single","Supper"],"items":[["Chicken Nuggets (8)","£5.00","£8.50"],["Chicken Goujons (5)","£5.00","£8.50"],["Onion Rings (10)","£4.50","£8.00"]]},
   {"name":"Kids’ Menu","columns":["Price"],"items":[["1/2 Pizza & Chips","£5.50"],["Chicken Nuggets (4) & Chips","£5.50"],["Jumbo Sausage (1) & Chips","£5.50"],["Hamburger (1) & Chips","£5.50"]]},
-  {"name":"Chips & Sides","columns":["Price"],"items":[["Regular Chips","£3.50"],["Large Chips","£4.50"],["Chips & Cheese","£5.00"],["Chips & Curry Sauce","£5.00"],["Chips, Cheese & Curry","£6.00"],["Chips & Gravy","£5.00"],["Chips, Cheese & Gravy","£6.00"],["Chips & Peas","£5.00"],["Chip Roll","£4.00"]]},
-  {"name":"Add to Your Supper","columns":["Price"],"items":[["Cheese","£2.00"],["Curry","£2.00"],["Gravy","£2.00"]]},
+  {"name":"Chips & Sides","columns":["Price"],"items":[["Regular Chips","£3.50"],["Large Chips","£4.50"],["Chips & Cheese","£5.00"],["Chips & Curry Sauce","£5.00"],["Chips, Cheese & Curry","£6.00"],["Chips & Gravy","£6.00"],["Chips, Cheese & Gravy","£5.00"],["Chips & Peas","£5.00"],["Chip Roll","£4.00"]]},
+  {"name":"Add to Your Supper","columns":["Price"],"items":[["Cheese","£2.50"],["Curry","£2.50"],["Gravy","£2.50"]]},
   {"name":"8oz Tubs","columns":["Price"],"items":[["Curry","£2.50"],["Gravy","£2.50"],["Mushy Peas","£2.50"],["Cheese","£2.50"]]},
   {"name":"Drinks","columns":["Price"],"items":[["Cans of Juice (330ml)","£1.50"],["Bottle of Water (500ml)","£1.00"]]}
 ];
