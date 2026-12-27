@@ -4,12 +4,13 @@ const { compact = false } = Astro.props;
 <section id="holiday-notice" class:list={['holiday-notice', { compact }]} aria-labelledby="holiday-title" hidden>
   <div class="container holiday-inner">
     <div class="holiday-copy">
-      <h2 id="holiday-title">We’re on holiday!</h2>
-      <p class="holiday-date">Until 15 January 2027</p>
-      <p class="holiday-message">We’ll be back on the road soon with our brand-new Little Black Van.</p>
-      <p class="holiday-wishes">Happy New Year to all our customers! 🖤</p>
+      <h2 id="holiday-title">We’re recharging our batteries!</h2>
+      <p class="holiday-date">Back on the road after 15 January 2027</p>
+      <p class="holiday-message">After 12 months of working non-stop, we’re taking a well-earned break to relax, spend time with our family and recharge our batteries. We’ll be back with our brand-new, state-of-the-art Little Black Van, returning to our wonderful villages and adding many more to our journey.</p>
+      <p class="holiday-message">As always, we’ll remain faithful to our principle: visiting communities where there is no local fish and chip shop.</p>
+      <p class="holiday-wishes">New van, new destinations, same passion, same quality and the same respect for our communities! Stay tuned for our return and new schedule. 🖤</p>
     </div>
-    {!compact && <img class="holiday-poster" src="/assets/images/holiday-2027.webp" width="1000" height="1250" loading="lazy" alt="Vincenzo’s Fish & Chips: We’re on holiday until 15 January 2027. Happy New Year from Vincenzo, Giuliana and the Little Black Van." />}
+    {!compact && <img class="holiday-poster" src="/assets/images/back-after-15-january-2027.webp" width="1000" height="1250" loading="lazy" alt="Vincenzo’s Fish & Chips: We’re recharging our batteries. Back on the road after 15 January 2027 with our brand-new Little Black Van." />}
   </div>
 </section>
 <script is:inline>
@@ -30,7 +31,7 @@ const { compact = false } = Astro.props;
 <style>
   .holiday-notice{background:radial-gradient(ellipse at 75% 42%,#301b15 0%,#171313 60%,#111 100%);color:#fff;border-bottom:5px solid var(--red);padding:150px 0 34px}
   .holiday-notice[hidden]{display:none}
-  .holiday-inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,320px);align-items:center;gap:clamp(24px,5vw,70px);max-width:1000px}
+  .holiday-inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,390px);align-items:center;gap:clamp(24px,5vw,70px);max-width:1000px}
   .holiday-copy{text-align:center}
   .holiday-copy h2{font-family:Georgia,serif;font-size:clamp(2.8rem,5.3vw,4.7rem);line-height:1.02;margin:0;text-wrap:balance}
   .holiday-date{display:inline-block;margin:20px 0 8px;padding:8px 18px;background:#ffd341;color:#171313;border-radius:6px;font-size:clamp(1.15rem,2.5vw,1.7rem);font-weight:900;text-transform:uppercase;line-height:1.25}
